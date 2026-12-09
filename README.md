@@ -1,47 +1,45 @@
 # PDO Viewer · PDO 查看器
 
-用于本地查看 Pepakura `.pdo` 文件的三维模型与二维展开图。网页版和安卓端使用同一份 HTML；选择的文件在设备上解析，不会上传。
+查看 Pepakura `.pdo` 文件的三维模型和二维展开图。文件在设备上解析，不会上传。
 
-## 使用
+**作者：冰雨不菜 · 优化：lningningl**
 
-- **桌面**：用现代浏览器打开 [网页版](docs/index.html)，点击「打开文件」或拖入 `.pdo`。拖动三维画布旋转，滚轮缩放。
-- **手机**：单指拖动旋转，双指捏合缩放，轻点选零件。iPhone/iPad 建议用 Safari 打开 GitHub Pages 的 HTTPS 链接，而不是在微信或「文件」里预览附件。
-- **安卓**：最低 Android 6，建议使用已更新的 Android System WebView。已签名的安装包可作为 GitHub Release 附件单独上传。
+## 下载与安装
 
-## 上传到 GitHub
+**[⬇ 下载安卓 APK v1.0.1](downloads/PDO-Viewer-Android-v1.0.1.apk?raw=true)** · Android 6.0 及以上 · 已签名 · 可离线使用
 
-1. 在 GitHub 创建一个名为 `pdo-viewer` 的空仓库；若暂未确认源码发布权限，先选 **Private**。不要勾选自动添加 README、`.gitignore` 或许可证。
-2. 在本项目根目录运行下面的命令，把 `YOUR-USERNAME` 换成你的 GitHub 用户名。如果使用 GitHub Desktop，也可以添加这个本地项目并选择 **Publish repository**。
+1. 在安卓手机上登录有权访问此仓库的 GitHub 账号，点上方链接下载 APK。若链接打开的是文件详情页，点 **Download raw file**（下载原始文件）。
+2. 从浏览器下载列表或系统「文件」中打开 APK。若系统询问是否允许该来源安装应用，只对你正在使用的浏览器或文件管理器授权，装完可关闭该权限。
+3. 打开「PDO 查看器」→「打开文件」，选择已保存到本机的 `.pdo` 文件。建议使用更新后的 Android System WebView。
 
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Initial PDO Viewer project"
-   git remote add origin https://github.com/YOUR-USERNAME/pdo-viewer.git
-   git push -u origin main
-   ```
+## Safari / 电脑网页版
 
-   若 Git 提示未设置提交身份，按提示设置自己的 `user.name` 和 `user.email` 后重试提交。网页上传时要上传解压后的文件和目录，而不是把 ZIP 当作源码上传；用 Git 推送可确保隐藏文件也被包含。
+- **iPhone / iPad**：用 Safari 打开已部署的 GitHub Pages 链接。当前网页未提供断网启动功能；微信或「文件」的附件预览也不一定能运行脚本。
+- **Mac / Windows**：下载 [单文件网页版](docs/index.html?raw=true)，保存后用现代浏览器打开即可离线使用。如果下载链接打开源码页，请用 **Download raw file** 保存，不要直接在 GitHub 的代码预览中运行。
 
-3. 要发布网页，在仓库 **Settings → Pages → Build and deployment** 中选择 **Deploy from a branch**，分支选 `main`、目录选 `/docs`，保存后等待部署。项目网址通常为 `https://YOUR-USERNAME.github.io/pdo-viewer/`。私有仓库能否使用 Pages 取决于账户套餐；开启前请确认页面公开范围。
-4. 要提供正式安装包，在仓库 **Releases → Draft a new release** 建立 `v1.0.0`，附上之前交付的 `PDO-Viewer-Android.apk`。**不要上传签名密钥、签名密码、私有 PDO 模型或原始聊天附件。**
+如果还没部署 Pages，仓库维护者可在 **Settings → Pages → Deploy from a branch** 选择 `main` 和 `/docs`，保存后以设置页面显示的访问链接为准。私有仓库是否支持 Pages 取决于账户套餐；不要仅为开启 Pages 就把尚未确认拥有公开发布权限的仓库改成公开。
 
-## Android 构建
+## 怎么看模型
 
-本机需要 JDK 17、Gradle 8.9、Android SDK Platform 35 和 Build Tools 34.0.0。也可以在 Android Studio 打开 [Android 项目](android/settings.gradle)。
+| 操作 | 电脑 | 手机 |
+|---|---|---|
+| 旋转三维模型 | 鼠标拖动三维画布 | 单指拖动三维画布 |
+| 缩放 | 鼠标滚轮 | 双指捏合或张开 |
+| 对照零件 | 点击三维模型或展开图中的零件 | 轻点对应零件 |
+| 查看整张展开图 | 点「全览」；「放大」让展开图占满视图 | 同左 |
+
+「贴边」切换展开图的粘贴边显示；「自动排版」重新布置展开零件。若文件本身没有包含展开数据，仍可查看三维模型。
+
+## 开发与构建
+
+网页版入口是 [docs/index.html](docs/index.html)，安卓 WebView 使用同一份 HTML。本机需要 JDK 17、Gradle 8.9、Android SDK Platform 35 和 Build Tools 34.0.0。也可使用 Android Studio 打开 [Android 项目](android/settings.gradle)。
 
 ```bash
 gradle -p android :app:assembleDebug
 ```
 
-产物：`android/app/build/outputs/apk/debug/app-debug.apk`。在 GitHub 仓库的 **Actions → Build Android debug APK** 也可构建并下载 Artifact。这里生成的是调试包，不用于覆盖原先用正式密钥签名的安装包；发布更新请用同一签名密钥并提升 `versionCode`。
-
-## 目录
-
-- [docs/index.html](docs/index.html)：含 Three.js 的单文件网页版，亦是 Android 打包使用的资源。
-- [AndroidManifest.xml](android/app/src/main/AndroidManifest.xml)：安卓应用清单，不声明网络或广泛存储权限。
-- [android.yml](.github/workflows/android.yml)：GitHub Actions 调试包构建配置。
+产物：`android/app/build/outputs/apk/debug/app-debug.apk`。[GitHub Actions](.github/workflows/android.yml) 也可生成调试包。调试包不能覆盖已安装的正式签名版；正式更新须沿用签名密钥并提升 `versionCode`。不要提交签名密钥、密码或私有模型。
 
 ## 许可与发布
 
-内嵌的 [Three.js r149](https://github.com/mrdoob/three.js/tree/r149) 使用 MIT 许可，见 [THREE-LICENSE.txt](docs/THREE-LICENSE.txt)。查看器其余源码未在这里另行授予开源许可；设为公开仓库或选择许可证前，请确认你有权发布这些源码。项目不附带私有模型文件。
+内嵌的 [Three.js r149](https://github.com/mrdoob/three.js/tree/r149) 使用 MIT 许可，见 [THREE-LICENSE.txt](docs/THREE-LICENSE.txt)。查看器其余源码未在这里另行授予开源许可；设为公开仓库或选择许可证前，请确认你有权发布。项目不附带私有模型文件。

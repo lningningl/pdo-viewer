@@ -5,6 +5,7 @@
 local.properties
 *.iml
 *.apk
+!/downloads/PDO-Viewer-Android-v1.0.1.apk
 *.aab
 *.jks
 *.keystore
