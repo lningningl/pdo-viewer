@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+// Use the same single-file viewer for GitHub Pages and the Android WebView.
+def webAssetsDir = layout.buildDirectory.dir('generated/viewerAssets')
+def stageViewer = tasks.register('stageViewer', Sync) {
+    from(rootProject.file('../docs/index.html'), rootProject.file('../docs/THREE-LICENSE.txt'))
+    into(webAssetsDir)
+    doFirst {
+        if (!rootProject.file('../docs/index.html').isFile()) {
+            throw new GradleException('Missing docs/index.html')
+        }
+    }
+}
+
+android {
+    namespace 'com.pdoviewer.offline'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.pdoviewer.offline'
+        minSdk 23
+        targetSdk 35
+        versionCode 2
+        versionName '1.0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.assets.srcDir(webAssetsDir)
+}
+
+tasks.named('preBuild') { dependsOn(stageViewer) }
